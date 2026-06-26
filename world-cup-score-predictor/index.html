@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>World Cup Score Predictor</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">赛事分析仪表盘</p>
+          <h1 id="page-title">World Cup Score Predictor</h1>
+          <p class="hero-subtitle">基于球队强度、攻防、状态和比赛阶段的娱乐型世界杯比分预测。</p>
+        </div>
+        <div class="pitch-visual" aria-hidden="true">
+          <div class="pitch-line pitch-line-top"></div>
+          <div class="pitch-line pitch-line-bottom"></div>
+          <div class="pitch-circle"></div>
+          <div class="pitch-score">90'</div>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="预测设置">
+        <div class="field-group">
+          <label for="team-a">球队 A</label>
+          <select id="team-a"></select>
+        </div>
+        <div class="field-group">
+          <label for="team-b">球队 B</label>
+          <select id="team-b"></select>
+        </div>
+        <div class="field-group">
+          <label for="stage">比赛阶段</label>
+          <select id="stage">
+            <option value="group">小组赛</option>
+            <option value="round32">32 强</option>
+            <option value="round16">16 强</option>
+            <option value="quarter">四分之一决赛</option>
+            <option value="semi">半决赛</option>
+            <option value="final">决赛</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="style">分析风格</label>
+          <select id="style">
+            <option value="professional">专业</option>
+            <option value="fun">轻松</option>
+            <option value="upset">爆冷观察</option>
+            <option value="pundit">解说员风格</option>
+          </select>
+        </div>
+        <button class="predict-button" id="predict-button" type="button">生成预测</button>
+      </section>
+
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+      <section class="dashboard-grid" aria-label="预测结果">
+        <article class="score-card">
+          <div class="match-meta">
+            <span id="match-stage-label">小组赛</span>
+            <span id="match-style-label">专业</span>
+          </div>
+
+          <div class="scoreboard">
+            <div class="team-side">
+              <span class="team-code" id="team-a-code">ARG</span>
+              <h2 id="team-a-name">Argentina</h2>
+              <p id="team-a-profile">控球和终结能力均衡</p>
+            </div>
+
+            <div class="score-core" aria-label="预测比分">
+              <p>预测比分</p>
+              <strong><span id="score-a">2</span><span>:</span><span id="score-b">1</span></strong>
+            </div>
+
+            <div class="team-side team-side-right">
+              <span class="team-code" id="team-b-code">FRA</span>
+              <h2 id="team-b-name">France</h2>
+              <p id="team-b-profile">速度与纵深冲击突出</p>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric">
+              <span>赛果倾向</span>
+              <strong id="result-tendency">Argentina 小胜</strong>
+            </div>
+            <div class="metric">
+              <span>进球倾向</span>
+              <strong id="goal-tendency">双方有进球</strong>
+            </div>
+            <div class="metric">
+              <span>信心等级</span>
+              <strong id="confidence">中</strong>
+            </div>
+          </div>
+
+          <div class="strength-bars" aria-label="球队评分对比">
+            <div class="bar-line">
+              <span id="bar-label-a">Argentina</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-a" id="bar-a"></div>
+              </div>
+              <b id="score-index-a">89</b>
+            </div>
+            <div class="bar-line">
+              <span id="bar-label-b">France</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-b" id="bar-b"></div>
+              </div>
+              <b id="score-index-b">88</b>
+            </div>
+          </div>
+
+          <div class="disclaimer">
+            本预测仅供娱乐和讨论，不构成投注建议。
+          </div>
+        </article>
+
+        <aside class="insight-panel">
+          <div class="panel-block">
+            <p class="block-label">爆冷指数</p>
+            <div class="upset-stars" id="upset-stars" aria-label="爆冷指数">★★★☆☆</div>
+            <p id="upset-explanation">两队实力接近，比赛节奏和定位球可能改变走势。</p>
+          </div>
+
+          <div class="panel-block">
+            <p class="block-label">比赛走势</p>
+            <p id="match-trend">强队会尝试掌控球权，但对手的反击会让比赛一直保持张力。</p>
+          </div>
+
+          <div class="reason-grid">
+            <div>
+              <p class="block-label">球队 A 优势</p>
+              <p id="team-a-edge">中前场衔接更稳定。</p>
+            </div>
+            <div>
+              <p class="block-label">球队 B 优势</p>
+              <p id="team-b-edge">转换速度和冲击力更强。</p>
+            </div>
+            <div class="variable-card">
+              <p class="block-label">最大变量</p>
+              <p id="biggest-variable">谁能先进球，可能决定整场比赛的情绪方向。</p>
+            </div>
+          </div>
+
+          <blockquote id="commentary">
+            这会是一场耐心与爆发力的拉扯，第一粒进球很可能改写比赛的表情。
+          </blockquote>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
